@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BrewCraft</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<header class="top-bar">
+  <h1>☕ BrewCraft</h1>
+</header>
+
+<main>
+  <section class="catalogue">
+    {% for item in catalogue %}
+    <div class="card">
+      <img src="{{ item.image }}" alt="{{ item.name }}" />
+
+      <div class="card-body">
+        <h3>{{ item.name }}</h3>
+        <p class="desc">{{ item.description }}</p>
+
+        <div class="card-footer">
+          <span class="price">₹ {{ item.price }}</span>
+          <button onclick="addToCart(
+            '{{ item.id }}',
+            '{{ item.name }}',
+            '{{ item.price }}',
+            '{{ item.image }}'
+          )">Add</button>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+</main>
+
+<!-- MOBILE CART BAR -->
+<div class="mobile-cart-bar" onclick="openMobileCart()">
+  <span id="mobile-cart-count">0 items</span>
+  <strong>₹ <span id="mobile-cart-total">0</span></strong>
+</div>
+
+<!-- MOBILE CART MODAL -->
+<div class="mobile-cart-modal" id="mobile-cart">
+  <div class="mobile-cart-header">
+    <h2>Your Cart</h2>
+    <button class="close-btn" onclick="closeMobileCart()">✕</button>
+  </div>
+
+  <div id="mobile-cart-items" class="cart-list"></div>
+
+  <div class="mobile-cart-footer">
+    <div class="total">
+      Total: ₹ <span id="mobile-cart-total-2">0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Checkout</button>
+  </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
